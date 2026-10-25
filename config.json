@@ -1,0 +1,10 @@
+{
+  "symbols": ["XAU/USD", "BTC/USD", "ETH/USD", "EUR/USD"],
+  "frames": ["15min", "1h", "4h"],
+  "modes": { "trend": true, "fast": true },
+  "send": { "strong": true, "normal": false, "rev": false },
+  "settings": { "sens": 5, "flt": 0, "qmin": 0, "mult": 1.5, "rr": 2, "cost": 0.05, "strat": "both" },
+  "fast": { "rr": 1, "maxBars": 12, "sessionUTC": [7, 20], "symbols": ["XAU/USD", "BTC/USD", "EUR/USD"] },
+  "dailyLimit": 760,
+  "paceMs": 8000
+}
