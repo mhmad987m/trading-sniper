@@ -64,18 +64,19 @@ input[type=checkbox]{width:auto;padding:0;accent-color:var(--gold)}.ck{display:f
 .cell small{color:var(--mut);font-size:11px;display:block}.cell b{font-size:16px;overflow-wrap:anywhere;direction:ltr;display:block;text-align:right}
 .cell.sl b{color:var(--dn)}.cell.tp b{color:var(--up)}
 .chart{width:100%;height:190px;display:block}
-.legend{display:flex;gap:14px;font-size:11px;color:var(--mut);margin-top:6px}.legend i{display:inline-block;width:14px;height:3px;border-radius:2px;margin-inline-end:5px;vertical-align:middle}
+.legend{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:11px;color:var(--mut);margin-top:6px}.legend i{display:inline-block;width:14px;height:3px;border-radius:2px;margin-inline-end:5px;vertical-align:middle}
 ul{padding-inline-start:20px;margin:0;font-size:13px;color:var(--mut)}li{margin:3px 0}
 .tw{overflow-x:auto}table{width:100%;border-collapse:collapse;font-size:13px}
 td,th{text-align:right;padding:9px 6px;border-bottom:1px solid var(--line)}th{color:var(--mut);font-weight:500}td:nth-child(2){direction:ltr;text-align:right}
 .notice{border-inline-start:3px solid var(--gold);background:var(--field);padding:10px 12px;border-radius:8px;font-size:12px;color:var(--mut);margin:12px 0 0}
 footer{text-align:center;color:var(--mut);font-size:11px;padding:8px}
 .locked main.app{display:none}[hidden]{display:none!important}#gate{position:fixed;inset:0;z-index:99;background:var(--bg);display:grid;place-items:center;padding:20px;overflow:auto}.gbox{width:100%;max-width:360px;text-align:center;background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:24px}.gbox .logo{margin:0 auto 10px}.gbox h2{margin:0 0 4px}.gbox p{color:var(--mut);font-size:13px}.gbox b{color:var(--gold)}#gBtn{display:flex;justify-content:center;margin:12px 0}.owner{display:flex;gap:8px;align-items:center;justify-content:space-between;font-size:12px;color:var(--mut);padding:2px 2px 0}.owner b{color:var(--gold)}
+
 </style></head>
 <body class="locked"><div id="gate"><div class="gbox"><div class="logo">TS</div><h2>Trading Sniper</h2><p>مالك المنصة: <b>محمد منعم المعمر</b></p>
 <div id="gStep1" hidden><p>الخطوة 1: سجّل الدخول بحساب Google</p><div id="gBtn"></div></div>
 <div id="gStep2"><p id="gWho"></p><label for="gCode">رمز الدخول</label><input id="gCode" type="password" inputmode="numeric" autocomplete="off"><button id="gGo">دخول</button></div>
-<p id="gErr" class="status"></p></div></div><main class="app"><div class="owner"><span>مالك المنصة: <b>محمد منعم المعمر</b> <span id="gUser"></span></span><button id="gOut" class="ico">خروج</button></div>
+<p id="gErr" class="status"></p></div></div><main class="app">
 <header class="top"><div class="logo">TS</div><div><h1>Trading Sniper</h1><p>تحليل الذهب والبيتكوين وناسداك</p></div><div class="live" id="live"><i></i><span id="liveTxt">بانتظار التحليل</span></div><button id='theme' class='ico' aria-label='تبديل الوضع'>◐</button></header>
 <div class="layout">
 <aside class="side" data-tab="settings"><section class="panel"><h3>إعدادات التحليل</h3>
@@ -84,7 +85,8 @@ footer{text-align:center;color:var(--mut);font-size:11px;padding:8px}
 <label for="interval">الإطار الزمني</label><select id="interval"><option value="5min">5 دقائق</option><option value="15min" selected>15 دقيقة</option><option value="1h">ساعة</option><option value="4h">4 ساعات</option><option value="1day">يومي</option></select>
 <label for="sens">حساسية الإشارة</label><select id="sens"><option value="3">صارم: تقاطع خلال 3 شمعات</option><option value="5" selected>متوازن: خلال 5 شمعات</option><option value="8">حساس: خلال 8 شمعات (إشارات أكثر)</option></select>
 <label for="flt">فلتر الجودة (ADX ≥ 20 وRSI غير متطرف)</label><select id="flt"><option value="0" selected>معطّل</option><option value="1">مفعّل: يتجاهل السوق العرضي</option></select>
-<label for="strat">الاستراتيجية</label><select id="strat"><option value="trend">اتجاه فقط</option><option value="both" selected>اتجاه + ارتداد (إشارات أكثر)</option></select>
+<label for="strat">الاستراتيجية</label><select id="strat"><option value="trend">اتجاه فقط</option><option value="both">اتجاه + ارتداد</option><option value="all" selected>اتجاه + ارتداد + تراجع (أكثر إشارات)</option></select>
+<label for="htf">توافق إطار أعلى (تقريبي، بدون طلب إضافي)</label><select id="htf"><option value="0" selected>معطّل</option><option value="1">مفعّل: يشترط اتجاهاً أكبر بنفس الاتجاه</option></select>
 <label for="qmin">حد الجودة الأدنى للإشارة القوية</label><select id="qmin"><option value="0" selected>بدون حد</option><option value="60">60 فأكثر (B)</option><option value="75">75 فأكثر (A)</option></select>
 <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:8px"><div><label for="mult">وقف ×ATR</label><input id="mult" type="number" step="0.25" min="0.5" value="1.5"></div><div><label for="rr">الهدف R</label><input id="rr" type="number" step="0.25" min="0.5" value="2"></div><div><label for="cost">تكلفة %</label><input id="cost" type="number" step="0.01" min="0" value="0.05"></div></div>
 <label for="auto">تحديث تلقائي</label><select id="auto"><option value="0">متوقف</option><option value="1">كل دقيقة</option><option value="5">كل 5 دقائق</option></select>
@@ -104,6 +106,10 @@ footer{text-align:center;color:var(--mut);font-size:11px;padding:8px}
 <div class='panel' data-tab='log'><div class='lh'><h3>سجل الصفقات</h3><button id='logClear' class='ico'>مسح السجل</button></div><p id='logSum' class='status' style='margin:0'></p><div id='logList'></div></div>
 <div class="panel" data-tab="scan"><h3>ماسح الأصول</h3><p class="status" style="margin:0 0 4px">يفحص 6 أصول على الساعة وـ 4 ساعات ويرتبها حسب الجودة. يأخذ نحو دقيقتين على الخطة المجانية.</p><button id="qScan">افحص كل الأصول</button><p id="qStatus2" class="status"></p><div class="tw"><table><thead><tr><th>الأصل</th><th>السعر</th><th>الإشارة</th><th>الجودة</th></tr></thead><tbody id="scanBody"><tr><td colspan="4">اضغط «افحص كل الأصول» لفحص الذهب والبيتكوين وQQQ دفعة واحدة.</td></tr></tbody></table></div></div>
 <div class="panel" data-tab="home"><h3>حركة السعر</h3><svg id="chart" class="chart" viewBox="0 0 600 190" preserveAspectRatio="none" role="img" aria-label="رسم السعر مع EMA"></svg><div class="legend"><span><i style="background:var(--tx)"></i>السعر</span><span><i style="background:var(--gold)"></i>EMA 50</span><span><i style="background:var(--blue)"></i>EMA 200</span></div></div>
+<div class="panel" data-tab="test"><h3>التحقق على بيانات لم تُستخدم (Out-of-sample)</h3><p class="status" style="margin:0 0 8px">تُقسَّم الشموع: أول 70% للضبط وآخر 30% للاختبار. الحكم الحقيقي هو عمود «الجزء الثاني».</p><div class="tw"><table><thead><tr><th>الاستراتيجية</th><th>الجزء الأول</th><th>الجزء الثاني</th><th>الحكم</th></tr></thead><tbody id="valBody"><tr><td colspan="4">يظهر بعد أول تحليل.</td></tr></tbody></table></div>
+<svg id="eqChart" class="chart" viewBox="0 0 600 190" preserveAspectRatio="none" role="img" aria-label="منحنى الأرباح التراكمي بوحدة R"></svg><div class="legend"><span><i style="background:var(--gold)"></i>اتجاه</span><span><i style="background:var(--up)"></i>تراجع</span><span><i style="background:var(--blue)"></i>ارتداد</span><span>المنطقة المظللة = الجزء الثاني</span></div>
+<p id="valNote" class="status" style="white-space:pre-wrap;line-height:1.9"></p>
+<button id="optGo" class="sec">ابحث عن أفضل إعدادات (مع تحقق)</button><p id="optOut" class="status" style="white-space:pre-wrap;line-height:1.9"></p><button id="optApply" hidden>طبّق هذه الإعدادات</button></div>
 <div class="panel" data-tab="test"><h3>اختبار تاريخي للقواعد</h3><div class="tw"><table><thead><tr><th>الحساسية</th><th>الصفقات</th><th>نسبة الربح</th><th>متوسط R</th><th>مجموع R</th></tr></thead><tbody id="btBody"><tr><td colspan="5">يظهر بعد أول تحليل.</td></tr></tbody></table></div><p id='btNote' class='status' style='white-space:pre-wrap;line-height:1.9'></p><p class="notice">يطبّق إشارات STRONG فقط على الشموع السابقة: وقف الخسارة 1.5×ATR (=1R) والهدف 2R، وإذا لمست الشمعة الاثنين تُحسب خسارة. R يعني وحدة المخاطرة، فمتوسط +0.3R يعني ربح 0.3 من المخاطرة لكل صفقة. العينة حتى 5000 شمعة، وكلما زاد عدد الصفقات (عشرات على الأقل) صارت الأرقام أوثق. لا تشمل السبريد والعمولة، فاعتبرها مؤشراً وليست ضماناً.</p></div>
 <div class="panel" data-tab="test"><h3>أسباب الإشارة</h3><ul id="reasons"><li>لا توجد بيانات بعد.</li></ul></div>
 <div class="panel" data-tab="test"><h3>المؤشرات الفنية</h3><div class="tw"><table><thead><tr><th>المؤشر</th><th>القيمة</th><th>القراءة</th></tr></thead><tbody id="ind"><tr><td colspan="3">لا توجد بيانات بعد.</td></tr></tbody></table></div>
@@ -126,8 +132,8 @@ function analyze(rows,win=3,flt=+$('flt').value){
  for(let k=0;k<win&&!cross;k++){const i=n-k;if(h[i]>0&&h[i-1]<=0){cross=1;ago=k}else if(h[i]<0&&h[i-1]>=0){cross=-1;ago=k}}
  const trend=last>e200[n]?1:last<e200[n]?-1:0;
  const lb=win>3?2:3,mom=(r[n]>50&&r[n]>r[n-lb])?1:(r[n]<50&&r[n]<r[n-lb])?-1:0;
- const adx=adxS(rows),flOK=!flt||(adx[n]>=20&&(trend>0?r[n]<70:r[n]>30)),s0=(trend!==0&&trend===mom&&mom===cross&&flOK)?trend:0,q=s0?qual(s0,adx[n],r[n],h[n],h[n-1],Math.abs(last-e200[n])/(atr(rows)||1)):0,strong=(s0&&q>=+$('qmin').value)?s0:0,[bm,bs]=bb(c,n-1),rv=adx[n]<20?((c[n-1]<=bm-2*bs&&r[n-1]<35&&c[n]>c[n-1])?1:(c[n-1]>=bm+2*bs&&r[n-1]>65&&c[n]<c[n-1])?-1:0):0;
- return{q,rv,adx:adx[n],c,n,last,e20:e20[n],e50:e50[n],e200:e200[n],E50:e50,E200:e200,r:r[n],rp:r[n-3],m:{line:line[n],sig:sig[n]},cross,ago,trend,mom,strong};
+ const adx=adxS(rows),flOK=!flt||(adx[n]>=20&&(trend>0?r[n]<70:r[n]>30)),P=pre(rows),htfD=htfDir(P,n),htfOn=+$('htf').value&&htfD!==null,s0=(trend!==0&&trend===mom&&mom===cross&&flOK&&(!htfOn||htfD===trend))?trend:0,q=s0?qual(s0,adx[n],r[n],h[n],h[n-1],Math.abs(last-e200[n])/(atr(rows)||1)):0,strong=(s0&&q>=+$('qmin').value)?s0:0,[bm,bs]=bb(c,n-1),rv=adx[n]<20?((c[n-1]<=bm-2*bs&&r[n-1]<35&&c[n]>c[n-1])?1:(c[n-1]>=bm+2*bs&&r[n-1]>65&&c[n]<c[n-1])?-1:0):0;
+ return{q,rv,pb:sigAt(P,n,{strat:'pb',htf:+$('htf').value}),htf:htfD,adx:adx[n],c,n,last,e20:e20[n],e50:e50[n],e200:e200[n],E50:e50,E200:e200,r:r[n],rp:r[n-3],m:{line:line[n],sig:sig[n]},cross,ago,trend,mom,strong};
 }
 function chart(a){
  const N=90,s=a.c.slice(-N),p=a.E50.slice(-N),q=a.E200.slice(-N),all=[...s,...p,...q],mn=Math.min(...all),mx=Math.max(...all),rg=(mx-mn)||1;
@@ -147,16 +153,19 @@ function render(rows,asset,iv,conf,demo){
  if(last>hi){s++;w.push('كسر قمة آخر 20 شمعة')}else if(last<lo){s--;w.push('كسر قاع آخر 20 شمعة')}
  if(va!==null)w.push(vok?'الحجم أعلى من المتوسط':'الحجم لا يؤكد الحركة');
  w.push('ADX '+fmt(a.adx)+(a.adx<20?': سوق عرضي (الاتجاه ضعيف)':': اتجاه قائم'));
+ if(a.htf!==null)w.push('الإطار الأعلى (تقريبي): '+(a.htf>0?'صاعد':a.htf<0?'هابط':'محايد')+(+$('htf').value?' • الفلتر مفعّل':''));
+ if(+$('htf').value&&a.htf!==null&&!a.strong&&a.trend&&a.trend===a.mom&&a.mom===a.cross&&a.htf!==a.trend)w.push('الشروط الثلاثة متحققة لكن الإطار الأعلى (تقريبي) يخالف الاتجاه');
  if(+$('flt').value&&!a.strong&&a.trend&&a.trend===a.mom&&a.mom===a.cross)w.push('الشروط الثلاثة متحققة لكن فلتر الجودة منعها (سوق عرضي أو RSI متطرف)');
  const bad=conf.includes('غير متوافق');
  let cl='wait',txt='WAIT',sub='لا توجد إشارة قوية. الانتظار أفضل من فرض صفقة.',strong=false;
  if(!bad&&a.strong===1){cl='buy';txt='STRONG BUY';sub='إشارة شراء قوية: الشروط الثلاثة متحققة (EMA 200 + RSI + MACD).';strong=true}
  else if(!bad&&a.strong===-1){cl='sell';txt='STRONG SELL';sub='إشارة بيع قوية: الشروط الثلاثة متحققة (EMA 200 + RSI + MACD).';strong=true}
+ else if(!bad&&a.pb&&$('strat').value==='all'){cl=a.pb>0?'buy':'sell';txt=a.pb>0?'PULLBACK BUY':'PULLBACK SELL';sub='دخول عند التراجع: السعر لمس EMA 50 داخل اتجاه قائم ثم عاد '+(a.pb>0?'للصعود':'للهبوط')+'. استراتيجية مستقلة لها اختبارها التاريخي أدناه.'}
  else if(!bad&&((bull>=2&&a.trend===1)||s>=4)){cl='buy';txt='BUY';sub='ميل شرائي: توافق جيد لكن الشروط الثلاثة لم تكتمل.'}
  else if(!bad&&((bear>=2&&a.trend===-1)||s<=-4)){cl='sell';txt='SELL';sub='ميل بيعي: توافق جيد لكن الشروط الثلاثة لم تكتمل.'}
  else if(bad){sub=(a.strong?'الشروط الثلاثة متحققة لكن ':'')+'الاتجاه يخالف إطار الساعة H1؛ تم إلغاء الدخول.'}
  if(strong)sub+=' الجودة '+a.q+'/90 ('+(a.q>=75?'A':a.q>=60?'B':'C')+').';
- if(cl==='wait'&&!strong&&a.rv&&$('strat').value==='both'){cl=a.rv>0?'buy':'sell';txt=a.rv>0?'REVERSAL BUY':'REVERSAL SELL';sub='ارتداد من حد بولنجر في سوق عرضي (ADX<20) مع تشبع في RSI. إشارة أضعف من STRONG.'}
+ if(cl==='wait'&&!strong&&a.rv&&$('strat').value!=='trend'){cl=a.rv>0?'buy':'sell';txt=a.rv>0?'REVERSAL BUY':'REVERSAL SELL';sub='ارتداد من حد بولنجر في سوق عرضي (ADX<20) مع تشبع في RSI. إشارة أضعف من STRONG.'}
  const dir=cl==='buy'?1:cl==='sell'?-1:0,d=Math.max(at*(+$('mult').value||1.5),last*.001);
  const sl=dir?last-dir*d:null,t1=dir?last+dir*d:null,t2=dir?last+dir*d*(+$('rr').value||2):null;
  $('hero').className='hero '+cl+(strong?' strong':'');$('tag').textContent=txt;$('sigSub').textContent=sub;
@@ -173,7 +182,7 @@ function render(rows,asset,iv,conf,demo){
  $('reasons').innerHTML=w.map(x=>'<li>'+x+'</li>').join('');
  const out=[['EMA 20',fmt(e20),e20>e50?'فوق EMA 50':'تحت EMA 50'],['EMA 50',fmt(e50),e50>e200?'فوق EMA 200':'تحت EMA 200'],['EMA 200',fmt(e200),last>e200?'السعر فوقه':'السعر تحته'],['RSI 14',fmt(r),(r>a.rp?'صاعد':'هابط')+(r>70?' • تشبع شرائي':r<30?' • تشبع بيعي':'')],['MACD',fmt(m.line),a.cross?(a.cross>0?'تقاطع إيجابي':'تقاطع سلبي'):(m.line>m.sig?'إيجابي':'سلبي')],['ATR 14',fmt(at),'أساس وقف الخسارة'],['مقاومة',fmt(hi),'أعلى 20 شمعة'],['دعم',fmt(lo),'أدنى 20 شمعة'],['الحجم',va===null?'—':fmt(vn),va===null?'غير متاح':vok?'أعلى من المتوسط':'عادي']];
  $('ind').innerHTML=out.map(x=>'<tr>'+x.map(v=>'<td>'+v+'</td>').join('')+'</tr>').join('');
- chart(a);showBT(rows);btExplain(rows);$('live').className='live on';$('liveTxt').textContent=demo?'بيانات تجريبية':'آخر شمعة '+rows.at(-1).time;
+ chart(a);showBT(rows);btExplain(rows);showVal(rows);$('live').className='live on';$('liveTxt').textContent=demo?'بيانات تجريبية':'آخر شمعة '+rows.at(-1).time;
 }
 async function series(sym,iv,key){const res=await fetch('https://api.twelvedata.com/time_series?symbol='+encodeURIComponent(sym)+'&interval='+encodeURIComponent(iv)+'&outputsize=5000&apikey='+encodeURIComponent(key)),j=await res.json();if(!res.ok||j.status==='error'||!j.values)throw Error(j.message||'تعذر جلب '+sym);const rows=j.values.slice().reverse().map(x=>({time:x.datetime,open:+x.open,high:+x.high,low:+x.low,close:+x.close,volume:x.volume===undefined?NaN:+x.volume})).filter(x=>[x.open,x.high,x.low,x.close].every(Number.isFinite));if(rows.length<205)throw Error('بيانات غير كافية لحساب EMA 200');return rows}
 let lastK='',timer,cur=null,LOG=[],lastTg='';
@@ -241,6 +250,92 @@ function backtest(rows,win,flt){
  return{n:res.length,win:res.length?w/res.length*100:0,avg:res.length?tot/res.length:0,tot};
 }
 function showBT(rows){const nm={3:'صارم',5:'متوازن',8:'حساس'};$('btBody').innerHTML=[[3,0],[3,1],[5,0],[5,1],[8,0],[8,1]].map(([w,f])=>{const b=backtest(rows,w,f);return '<tr><td>'+nm[w]+(f?' + فلتر':'')+'</td><td>'+b.n+'</td><td>'+(b.n?b.win.toFixed(0)+'%':'—')+'</td><td>'+(b.n?b.avg.toFixed(2):'—')+'</td><td style="color:'+(b.tot>0?'var(--up)':b.tot<0?'var(--dn)':'inherit')+'">'+(b.n?b.tot.toFixed(1):'—')+'</td></tr>'}).join('')+(()=>{const b=backtestRev(rows);return "<tr><td>ارتداد (سوق عرضي)</td><td>"+b.n+'</td><td>'+(b.n?b.win.toFixed(0)+'%':'—')+'</td><td>'+(b.n?b.avg.toFixed(2):'—')+'</td><td style="color:'+(b.tot>0?'var(--up)':b.tot<0?'var(--dn)':'inherit')+'">'+(b.n?b.tot.toFixed(1):'—')+'</td></tr>'})()}
+// ===== محرك التحقق (Out-of-sample) والاستراتيجيات الجديدة =====
+function pre(rows){
+ const c=rows.map(x=>x.close),N=c.length,x=ema(c,12),y=ema(c,26),line=c.map((_,i)=>x[i]-y[i]),sg=ema(line,9),
+  tr=rows.map((q,i)=>i?Math.max(q.high-q.low,Math.abs(q.high-rows[i-1].close),Math.abs(q.low-rows[i-1].close)):0),at=new Array(N).fill(0);
+ let s=0;for(let i=1;i<N;i++){s+=tr[i];if(i>14)s-=tr[i-14];if(i>=14)at[i]=s/14}
+ return{rows,c,N,e20:ema(c,20),e50:ema(c,50),e200:ema(c,200),e800:ema(c,800),r:rsiS(c),adx:adxS(rows),h:line.map((v,i)=>v-sg[i]),at,split:Math.floor(N*.7)}}
+function htfDir(P,i){if(P.N<900||i<800)return null;const c=P.c[i],a=P.e800[i],b=P.e200[i];return c>a&&b>a?1:c<a&&b<a?-1:0}
+function htfOk(P,i,d){const t=htfDir(P,i);return t===null||t===d}
+function sigAt(P,i,o){
+ const{c,rows,e20,e50,e200,r,adx,h,at}=P;
+ if(o.strat==='trend'){
+  const win=o.win||5,lb=win>3?2:3;let cross=0;
+  for(let k=0;k<win&&!cross;k++){const j=i-k;if(h[j]>0&&h[j-1]<=0)cross=1;else if(h[j]<0&&h[j-1]>=0)cross=-1}
+  const tn=c[i]>e200[i]?1:c[i]<e200[i]?-1:0,mo=(r[i]>50&&r[i]>r[i-lb])?1:(r[i]<50&&r[i]<r[i-lb])?-1:0;
+  if(!tn||tn!==mo||mo!==cross)return 0;
+  if(o.flt&&!(adx[i]>=20&&(tn>0?r[i]<70:r[i]>30)))return 0;
+  if(o.qmin&&qual(tn,adx[i],r[i],h[i],h[i-1],Math.abs(c[i]-e200[i])/(at[i]||1))<o.qmin)return 0;
+  if(o.htf&&!htfOk(P,i,tn))return 0;
+  return tn}
+ if(o.strat==='pb'){
+  const up=c[i]>e200[i]&&e50[i]>e200[i]&&adx[i]>=20,dn=c[i]<e200[i]&&e50[i]<e200[i]&&adx[i]>=20;
+  if(!up&&!dn)return 0;
+  const d=up?1:-1;let t=false;
+  for(let k=1;k<=4;k++){const j=i-k,q=rows[j];if(d>0?q.low<=e50[j]*1.001:q.high>=e50[j]*.999){t=true;break}}
+  if(!t)return 0;
+  const q0=rows[i];
+  if(d>0?!(c[i]>e20[i]&&c[i]>q0.open&&r[i]>45&&r[i]<65&&r[i]>r[i-1]):!(c[i]<e20[i]&&c[i]<q0.open&&r[i]<55&&r[i]>35&&r[i]<r[i-1]))return 0;
+  if(o.htf&&!htfOk(P,i,d))return 0;
+  return d}
+ if(o.strat==='rev'){
+  if(adx[i]>=20)return 0;const[m,s]=bb(c,i-1);
+  if(c[i-1]<=m-2*s&&r[i-1]<35&&c[i]>c[i-1])return 1;
+  if(c[i-1]>=m+2*s&&r[i-1]>65&&c[i]<c[i-1])return -1;
+  return 0}
+ return 0}
+function runBT(P,o){
+ const{c,N,at,rows}=P,res=[],rr=o.rr||2,mu=o.mult||1.5,cs=(o.cost||0)/100;
+ let i=205;if(o.htf&&P.N>=900)i=850;
+ while(i<N-1){
+  const d0=sigAt(P,i,o);
+  if(d0){const a=at[i]||1e-9,en=c[i],d=Math.max(a*mu,en*.001);let R=null,j=i+1;
+   for(;j<N&&j<=i+60;j++){const q=rows[j],sl=d0>0?q.low<=en-d:q.high>=en+d,tp=d0>0?q.high>=en+rr*d:q.low<=en-rr*d;if(sl){R=-1;break}if(tp){R=rr;break}}
+   if(R===null){j=Math.min(j,N-1);R=(c[j]-en)*d0/d}
+   res.push({i,R:R-cs*en/d});i=j+1}else i++}
+ return res}
+function stats(t){const n=t.length;if(!n)return{n:0,win:0,avg:0,tot:0,pf:0,dd:0,ls:0};let w=0,tot=0,gw=0,gl=0,cum=0,pk=0,dd=0,ls=0,cu=0;
+ for(const x of t){const R=x.R;tot+=R;if(R>0){w++;gw+=R;cu=0}else{gl-=R;cu++;ls=Math.max(ls,cu)}cum+=R;pk=Math.max(pk,cum);dd=Math.max(dd,pk-cum)}
+ return{n,win:w/n*100,avg:tot/n,tot,pf:gl?gw/gl:(gw?99:0),dd,ls}}
+const curOpts=s=>({strat:s,win:+$('sens').value||5,flt:+$('flt').value,qmin:+$('qmin').value,htf:+$('htf').value,mult:+$('mult').value||1.5,rr:+$('rr').value||2,cost:+$('cost').value||0});
+const part=(t,P)=>[t.filter(x=>x.i<P.split),t.filter(x=>x.i>=P.split)];
+function verdict(is,oos){if(oos.n<15)return['⚪','عينة صغيرة'];if(oos.avg>0.1&&is.avg>0)return['🟢','تثبت'];if(oos.avg>0)return['🟡','ضعيفة'];return['🔴','لا تثبت']}
+function valLine(rows,s){const P=pre(rows),t=runBT(P,curOpts(s)),[a,b]=part(t,P),is=stats(a),oos=stats(b),v=verdict(is,oos);
+ return '\n🔬 التحقق على آخر 30% من البيانات (لم تُستخدم في الضبط): '+(oos.n?nn(oos.n,'صفقة واحدة','صفقتان','صفقات','صفقة')+'، متوسط '+(oos.avg>0?'+':'')+oos.avg.toFixed(2)+'R':'لا توجد صفقات')+' ← '+v[0]+' '+v[1]+'.'}
+let LASTROWS=null,OPT=null;
+function eqChart(P,sets){
+ const N=P.N;let mn=0,mx=0;sets.forEach(s=>{let c=0;s.t.forEach(x=>{c+=x.R;mn=Math.min(mn,c);mx=Math.max(mx,c)})});
+ const rg=(mx-mn)||1,Y=v=>180-(v-mn)/rg*170,X=i=>i/(N-1)*600;
+ let h='<rect x="'+X(P.split).toFixed(1)+'" y="0" width="'+(600-X(P.split)).toFixed(1)+'" height="190" fill="var(--gold)" opacity=".08"/><line x1="0" x2="600" y1="'+Y(0).toFixed(1)+'" y2="'+Y(0).toFixed(1)+'" stroke="var(--line)" stroke-width="1" vector-effect="non-scaling-stroke"/>';
+ sets.forEach(s=>{let c=0,d='M'+X(205).toFixed(1)+' '+Y(0).toFixed(1);s.t.forEach(x=>{d+=' L'+X(x.i).toFixed(1)+' '+Y(c).toFixed(1);c+=x.R;d+=' L'+X(x.i).toFixed(1)+' '+Y(c).toFixed(1)});d+=' L600 '+Y(c).toFixed(1);h+='<path d="'+d+'" fill="none" stroke="'+s.col+'" stroke-width="2" vector-effect="non-scaling-stroke" stroke-linejoin="round"/>'});
+ $('eqChart').innerHTML=h}
+function showVal(rows){
+ LASTROWS=rows;const P=pre(rows),S=[['trend','اتجاه (STRONG)','var(--gold)'],['pb','تراجع إلى EMA 50','var(--up)'],['rev','ارتداد (سوق عرضي)','var(--blue)']],sets=[],ex=[];let h='';
+ S.forEach(([k,nm,col])=>{const t=runBT(P,curOpts(k)),[a,b]=part(t,P),is=stats(a),oos=stats(b),all=stats(t),v=verdict(is,oos),sg=x=>(x>0?'+':'')+x.toFixed(2)+'R';
+  sets.push({t,col});
+  h+='<tr><td><span style="color:'+col+'">●</span> '+nm+'</td><td>'+is.n+(is.n?' • '+sg(is.avg):'')+'</td><td>'+oos.n+(oos.n?' • '+oos.win.toFixed(0)+'% • '+sg(oos.avg):'')+'</td><td>'+v[0]+' '+v[1]+'</td></tr>';
+  ex.push(nm+': عامل الربح '+(all.n?all.pf.toFixed(2):'—')+'، أقصى هبوط '+(all.n?all.dd.toFixed(1)+'R':'—')+'، أطول سلسلة خسائر '+(all.n?all.ls:'—'))});
+ $('valBody').innerHTML=h;eqChart(P,sets);
+ $('valNote').textContent='كيف تقرأ هذا؟\n• الجزء الأول = أول 70% من الشموع (ما نضبط عليه). الجزء الثاني = آخر 30% (لم يُستخدم في أي ضبط)، وهو الاختبار الأصدق.\n• 🟢 تثبت: الجزء الثاني فوق +0.10R بعد التكلفة والأول موجب مع 15 صفقة على الأقل. 🟡 ضعيفة: موجب لكنه صغير. 🔴 لا تثبت: صفر أو سالب. ⚪ عينة صغيرة.\n• المنحنى: يجب أن يواصل الصعود داخل المنطقة المظللة. إن هبط بعد خط التقسيم فأرباح الماضي غالباً صدفة.\n\nعامل الربح (PF) = مجموع الأرباح ÷ مجموع الخسائر (فوق 1 أفضل)، وأقصى هبوط بوحدة R على كامل الفترة:\n'+ex.join('\n')+(P.N<1000?'\n\n⚠️ البيانات قصيرة (تجريبية) فلا تعتمد على هذه الأرقام.':'')}
+function optimize(rows){
+ const P=pre(rows),htfs=P.N>=900?[0,1]:[0],cost=+$('cost').value||0;let best=null,tried=0;
+ for(const mult of [1,1.5,2,2.5])for(const rr of [1.5,2,3])for(const win of [3,5,8])for(const flt of [0,1])for(const qmin of [0,60])for(const htf of htfs){
+  const o={strat:'trend',win,flt,qmin,htf,mult,rr,cost},t=runBT(P,o),is=stats(t.filter(x=>x.i<P.split));tried++;
+  if(is.n<15)continue;const sc=is.avg*Math.sqrt(is.n);if(!best||sc>best.sc)best={o,sc,is,t}}
+ if(!best)return{tried,none:true};
+ best.oos=stats(best.t.filter(x=>x.i>=P.split));best.base=stats(runBT(P,curOpts('trend')).filter(x=>x.i>=P.split));
+ return{tried,best}}
+$('optGo').onclick=()=>{
+ if(!LASTROWS){$('optOut').textContent='حلّل السوق أولاً (أو جرّب زر التجربة)، ثم أعد المحاولة.';return}
+ $('optOut').textContent='جارٍ البحث…';$('optApply').hidden=true;
+ setTimeout(()=>{const r=optimize(LASTROWS);
+  if(r.none){$('optOut').textContent='لا يوجد إعداد يعطي 15 صفقة على الأقل في الجزء الأول، فالبيانات لا تكفي للبحث.';return}
+  OPT=r.best;const b=r.best,o=b.o,v=verdict(b.is,b.oos),sg=x=>(x>0?'+':'')+x.toFixed(2)+'R',nmS={3:'صارمة',5:'متوازنة',8:'حساسة'};
+  $('optOut').textContent='جرّبت '+r.tried+' إعداداً على الجزء الأول فقط.\nأفضلها: وقف '+o.mult+'×ATR، هدف '+o.rr+'R، حساسية '+nmS[o.win]+'، فلتر الجودة '+(o.flt?'مفعّل':'معطّل')+'، حد الجودة '+(o.qmin||'بدون')+'، إطار أعلى '+(o.htf?'مفعّل':'معطّل')+'.\n\n• الجزء الأول (الذي اختيرت به): '+b.is.n+' صفقة، متوسط '+sg(b.is.avg)+'.\n• الجزء الثاني (لم يُستخدم في الاختيار): '+b.oos.n+' صفقة'+(b.oos.n?'، نسبة ربح '+b.oos.win.toFixed(0)+'%، متوسط '+sg(b.oos.avg):'')+' ← '+v[0]+' '+v[1]+'.\n• إعداداتك الحالية على الجزء الثاني: '+b.base.n+' صفقة'+(b.base.n?'، متوسط '+sg(b.base.avg):'')+'.\n\nتنبيه: عند تجربة '+r.tried+' إعداداً يظهر بعضها رابحاً بالصدفة، لذلك الحكم هو نتيجة الجزء الثاني وحدها. '+(v[1]==='تثبت'?'إن تكررت النتيجة نفسها على أصل أو إطار آخر فهي جديرة بالتجربة على حساب تجريبي.':'لا أنصح بالاعتماد على هذه الإعدادات كما هي.');
+  $('optApply').hidden=false},30)};
+$('optApply').onclick=()=>{if(!OPT)return;const o=OPT.o;$('mult').value=o.mult;$('rr').value=o.rr;$('sens').value=String(o.win);$('flt').value=String(o.flt);$('qmin').value=String(o.qmin);$('htf').value=String(o.htf);calc();showVal(LASTROWS);$('optOut').textContent+='\n✅ طُبّقت الإعدادات. اضغط «حلّل السوق» لتحديث الإشارة الحالية بها.'};
+['sens','flt','qmin','htf','mult','rr','cost'].forEach(i=>$(i).addEventListener('change',()=>{if(LASTROWS)showVal(LASTROWS)}));
 // بيانات تجريبية: تبحث عن سلسلة سعرية تحقق السيناريو المطلوب
 function mk(seed,dir){let s=seed>>>0;const rnd=()=>{s+=0x6D2B79F5;let t=Math.imul(s^s>>>15,1|s);t^=t+Math.imul(t^t>>>7,61|t);return((t^t>>>14)>>>0)/4294967296};const rows=[],N=320;let p=2300;for(let i=0;i<N;i++){const ph=i<N-30?dir*.00045:i<N-8?-dir*.0012:dir*.0022,o=p;p=p*(1+ph+(rnd()-.5)*.004);rows.push({time:'#'+i,open:o,high:Math.max(o,p)*(1+rnd()*.0015),low:Math.min(o,p)*(1-rnd()*.0015),close:p,volume:1000+rnd()*500})}return rows}
 function demo(dir){let rows;for(let sd=1;sd<4000;sd++){rows=mk(sd,dir||1);if(!dir&&sd>0){rows=mk(sd,0);if(analyze(rows,+$('sens').value).strong===0)break}else if(analyze(rows,+$('sens').value).strong===dir)break}return rows}
@@ -255,7 +350,7 @@ $('scan').onclick=async()=>{
  const syms=['XAU/USD','BTC/USD','ETH/USD','EUR/USD','GBP/USD','QQQ'],ivs=['1h','4h'],pace=(+$('pace').value||8)*1000,tot=syms.length*ivs.length,out=[];let n=0;bt.disabled=true;$('scanBody').innerHTML='';
  for(const sym of syms)for(const iv of ivs){n++;$('status').textContent='يفحص '+sym+' '+iv+' ('+n+'/'+tot+')…';
   try{const rows=(await series(sym,iv,key)).slice(0,$('closed').checked?-1:undefined),a=analyze(rows,+$('sens').value),cs=[a.trend,a.mom,a.cross],bu=cs.filter(v=>v===1).length,be=cs.filter(v=>v===-1).length;let t='WAIT',d=0,sc=0;
-   if(a.strong){d=a.strong;t=d>0?'STRONG BUY':'STRONG SELL';sc=a.q}else if(bu>=2&&a.trend===1){d=1;t='BUY';sc=30+bu*5}else if(be>=2&&a.trend===-1){d=-1;t='SELL';sc=30+be*5}else if(a.rv&&$('strat').value==='both'){d=a.rv;t=d>0?'REVERSAL BUY':'REVERSAL SELL';sc=35}
+   if(a.strong){d=a.strong;t=d>0?'STRONG BUY':'STRONG SELL';sc=a.q}else if(a.pb&&$('strat').value==='all'){d=a.pb;t=d>0?'PULLBACK BUY':'PULLBACK SELL';sc=50}else if(bu>=2&&a.trend===1){d=1;t='BUY';sc=30+bu*5}else if(be>=2&&a.trend===-1){d=-1;t='SELL';sc=30+be*5}else if(a.rv&&$('strat').value!=='trend'){d=a.rv;t=d>0?'REVERSAL BUY':'REVERSAL SELL';sc=35}
    out.push({sym,iv,price:a.last,t,d,sc})}catch(e){out.push({sym,iv,err:e.message,sc:-1,d:0,t:''})}
   out.sort((x,y)=>y.sc-x.sc);drawScan(out);if(n<tot)await new Promise(r=>setTimeout(r,pace))}
  bt.disabled=false;$('status').textContent='اكتمل الفحص. الأعلى جودة في الأعلى (STRONG أولاً، ثم BUY/SELL، ثم الارتداد).'};
@@ -273,15 +368,19 @@ $('tgTest').onclick=async()=>{tgSave();$('status').textContent='جارٍ إرس�
 const nn=(n,o,t,p,s)=>n===1?o:n===2?t:n<=10?n+' '+p:n+' '+s;
 function btLine(b,name){if(!b.n)return 'الاختبار التاريخي: لا توجد صفقات '+name+' في بيانات هذا الأصل والإطار.';const v=b.n<30?'العينة صغيرة فلا تعتمد عليها':b.avg>0.15?'نتيجة جيدة نسبياً':b.avg>0?'ربح ضعيف قد تأكله التكلفة':'لم تربح تاريخياً';return '📊 الاختبار التاريخي ('+name+' على هذا الأصل والإطار): '+nn(b.n,'صفقة واحدة','صفقتان','صفقات','صفقة')+'، نسبة الربح '+b.win.toFixed(0)+'%، متوسط الصفقة '+(b.avg>0?'+':'')+b.avg.toFixed(2)+'R، المجموع '+(b.tot>0?'+':'')+b.tot.toFixed(1)+'R بعد التكلفة. التقييم: '+v+'.'}
 function explain(a,txt,cl,rows){
- const dd=cl==='buy'?1:-1,side=dd>0?'شراء':'بيع',rev=/REVERSAL/.test(txt),ago=a.ago===0?'الآن':a.ago===1?'قبل شمعة':a.ago===2?'قبل شمعتين':'قبل '+a.ago+' شمعات';
- const st=a.strong?(a.q>=75?'قوية جداً':a.q>=60?'قوية':'قوية نسبياً'):rev?'ضعيفة':'متوسطة';
+ const dd=cl==='buy'?1:-1,side=dd>0?'شراء':'بيع',rev=/REVERSAL/.test(txt),pbk=/PULLBACK/.test(txt),ago=a.ago===0?'الآن':a.ago===1?'قبل شمعة':a.ago===2?'قبل شمعتين':'قبل '+a.ago+' شمعات';
+ const st=a.strong?(a.q>=75?'قوية جداً':a.q>=60?'قوية':'قوية نسبياً'):rev?'ضعيفة':pbk?'جيدة (تراجع داخل اتجاه)':'متوسطة';
  const c1=(a.trend===dd?'✅':'❌')+' الاتجاه: السعر '+(a.trend>0?'فوق':a.trend<0?'تحت':'عند')+' EMA 200',
   c2=(a.mom===dd?'✅':'❌')+' الزخم: RSI '+a.r.toFixed(1)+(a.r>a.rp?' صاعد':' هابط')+(a.mom===dd?'':' (لا يؤكد '+side+')'),
   c3=(a.cross===dd?'✅':'❌')+' التقاطع: '+(a.cross?'MACD '+(a.cross>0?'إيجابي':'سلبي')+' '+ago:'لا يوجد تقاطع حديث');
  let text,bt;
- if(a.strong){text='اجتمعت الشروط الثلاثة لإشارة '+side+' قوية:\n'+c1+'\n'+c2+'\n'+c3+'\n\nقوة الاتجاه ADX '+a.adx.toFixed(1)+(a.adx>=20?' (اتجاه قائم)':' (اتجاه ضعيف)')+'. درجة الجودة '+a.q+'/90 وكلما ارتفعت كانت الشروط أنظف.';bt=btLine(backtest(rows,+$('sens').value,+$('flt').value),'إشارات STRONG')}
- else if(rev){text='ارتداد في سوق عرضي (ADX '+a.adx.toFixed(1)+' أقل من 20): السعر لامس حد بولنجر '+(dd>0?'السفلي':'العلوي')+' مع تشبع في RSI ثم بدأ يرتد.\nهذه إشارة عكس الاتجاه، فهي أضعف ووقف الخسارة فيها ضروري جداً.';bt=btLine(backtestRev(rows),'إشارات الارتداد')}
+ if(a.strong){text='اجتمعت الشروط الثلاثة لإشارة '+side+' قوية:\n'+c1+'\n'+c2+'\n'+c3+'\n\nقوة الاتجاه ADX '+a.adx.toFixed(1)+(a.adx>=20?' (اتجاه قائم)':' (اتجاه ضعيف)')+'. درجة الجودة '+a.q+'/90 وكلما ارتفعت كانت الشروط أنظف.';bt=btLine(stats(runBT(pre(rows),curOpts('trend'))),'إشارات STRONG')+valLine(rows,'trend')}
+ else if(rev){text='ارتداد في سوق عرضي (ADX '+a.adx.toFixed(1)+' أقل من 20): السعر لامس حد بولنجر '+(dd>0?'السفلي':'العلوي')+' مع تشبع في RSI ثم بدأ يرتد.\nهذه إشارة عكس الاتجاه، فهي أضعف ووقف الخسارة فيها ضروري جداً.';bt=btLine(stats(runBT(pre(rows),curOpts('rev'))),'إشارات الارتداد')+valLine(rows,'rev')}
+ else if(pbk){text='تراجع إلى EMA 50 داخل اتجاه '+(dd>0?'صاعد':'هابط')+' قائم (ADX '+a.adx.toFixed(1)+'):\n• السعر لمس EMA 50 خلال آخر 4 شمعات.\n• ثم أغلق '+(dd>0?'فوق':'تحت')+' EMA 20 بشمعة '+(dd>0?'صاعدة':'هابطة')+'.\n• RSI '+a.r.toFixed(1)+' يستعيد الزخم.\nالدخول عند التراجع يعطي وقفاً أقرب من الدخول عند التقاطع، لكنه استراتيجية جديدة فراقب نتائجها.';bt=btLine(stats(runBT(pre(rows),curOpts('pb'))),'إشارات التراجع')+valLine(rows,'pb')}
  else{text='تحقق شرطان من ثلاثة فقط:\n'+c1+'\n'+c2+'\n'+c3+'\n\nهذا ميل نحو '+side+' وليس دخولاً مكتملاً. الأفضل انتظار اكتمال الشرط الناقص أو ظهور إشارة STRONG.';bt='لا يوجد اختبار تاريخي لهذا النوع من الإشارات.'}
+ if(a.htf!==null&&!rev)text+='\n'+(a.htf===dd?'✅':a.htf===0?'➖':'❌')+' الإطار الأعلى (تقريبي): '+(a.htf>0?'صاعد':a.htf<0?'هابط':'محايد');
+ const pr=rows.slice(-51,-1),lc=rows.at(-1).close,dR=Math.max(atr(rows)*(+$('mult').value||1.5),lc*.001),room=dd>0?(Math.max(...pr.map(x=>x.high))-lc)/dR:(lc-Math.min(...pr.map(x=>x.low)))/dR;
+ if(room>=0&&room<1)text+='\n⚠️ أقرب '+(dd>0?'قمة':'قاع')+' في آخر 50 شمعة على بعد '+room.toFixed(1)+'R فقط (أقل من الهدف الأول): قد يجد السعر عائقاً قبل الوصول.';
  return{st,q:a.strong?a.q:0,text,bt,up:dd>0}}
 function showEx(e){const h=$('explHead');if(!e){h.textContent='لا توجد إشارة الآن';h.style.color='';$('explBody').textContent='عندما تظهر إشارة ستجد هنا شرحها بالعربي وقوتها ونتيجة اختبارها التاريخي.';return}h.textContent='قوة الإشارة: '+e.st+(e.q?' ('+e.q+'/90)':'');h.style.color=e.up?'var(--up)':'var(--dn)';$('explBody').textContent=e.text+'\n\n'+e.bt}
 const fm2=t=>{const e=t.ex;return '🎯 Trading Sniper\n'+(t.side==='BUY'?'🟢 ':'🔴 ')+t.sig+' • '+t.asset+' '+t.iv+'\nقوة الإشارة: '+e.st+(e.q?' ('+e.q+'/90)':'')+'\n\n'+e.text+'\n\n📍 مستويات الصفقة\nدخول: '+fmt(t.entry)+'\nوقف الخسارة: '+fmt(t.sl)+'\nالهدف 1: '+fmt(t.tp1)+'\nالهدف 2: '+fmt(t.tp2)+'\n\n'+e.bt+'\n\n⚠️ ليست نصيحة مالية. تحقق من السعر الفعلي وضع وقف الخسارة دائماً.'};
