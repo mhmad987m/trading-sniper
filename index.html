@@ -72,6 +72,7 @@ td,th{text-align:right;padding:9px 6px;border-bottom:1px solid var(--line)}th{co
 footer{text-align:center;color:var(--mut);font-size:11px;padding:8px}
 .locked main.app{display:none}[hidden]{display:none!important}#gate{position:fixed;inset:0;z-index:99;background:var(--bg);display:grid;place-items:center;padding:20px;overflow:auto}.gbox{width:100%;max-width:360px;text-align:center;background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:24px}.gbox .logo{margin:0 auto 10px}.gbox h2{margin:0 0 4px}.gbox p{color:var(--mut);font-size:13px}.gbox b{color:var(--gold)}#gBtn{display:flex;justify-content:center;margin:12px 0}.owner{display:flex;gap:8px;align-items:center;justify-content:space-between;font-size:12px;color:var(--mut);padding:2px 2px 0}.owner b{color:var(--gold)}
 
+
 </style></head>
 <body class="locked"><div id="gate"><div class="gbox"><div class="logo">TS</div><h2>Trading Sniper</h2><p>مالك المنصة: <b>محمد منعم المعمر</b></p>
 <div id="gStep1" hidden><p>الخطوة 1: سجّل الدخول بحساب Google</p><div id="gBtn"></div></div>
@@ -106,6 +107,23 @@ footer{text-align:center;color:var(--mut);font-size:11px;padding:8px}
 <div class='panel' data-tab='log'><div class='lh'><h3>سجل الصفقات</h3><button id='logClear' class='ico'>مسح السجل</button></div><p id='logSum' class='status' style='margin:0'></p><div id='logList'></div></div>
 <div class="panel" data-tab="scan"><h3>ماسح الأصول</h3><p class="status" style="margin:0 0 4px">يفحص 6 أصول على الساعة وـ 4 ساعات ويرتبها حسب الجودة. يأخذ نحو دقيقتين على الخطة المجانية.</p><button id="qScan">افحص كل الأصول</button><p id="qStatus2" class="status"></p><div class="tw"><table><thead><tr><th>الأصل</th><th>السعر</th><th>الإشارة</th><th>الجودة</th></tr></thead><tbody id="scanBody"><tr><td colspan="4">اضغط «افحص كل الأصول» لفحص الذهب والبيتكوين وQQQ دفعة واحدة.</td></tr></tbody></table></div></div>
 <div class="panel" data-tab="home"><h3>حركة السعر</h3><svg id="chart" class="chart" viewBox="0 0 600 190" preserveAspectRatio="none" role="img" aria-label="رسم السعر مع EMA"></svg><div class="legend"><span><i style="background:var(--tx)"></i>السعر</span><span><i style="background:var(--gold)"></i>EMA 50</span><span><i style="background:var(--blue)"></i>EMA 200</span></div></div>
+<div class="panel" data-tab="sniper"><h3>🎯 Fibonacci Sniper • XAUUSD</h3>
+<div class="grid four"><div class="cell"><small>حالة المحلل</small><b id="sqState">—</b></div><div class="cell"><small>آخر فحص</small><b id="sqLast">—</b></div><div class="cell"><small>آخر إغلاق</small><b id="sqPrice">—</b></div><div class="cell"><small>اتجاه السوق</small><b id="sqTrend">—</b></div></div>
+<div class="grid four" style="margin-top:10px"><div class="cell tp"><small>صفقات BUY</small><b id="sqBuy">0</b></div><div class="cell sl"><small>صفقات SELL</small><b id="sqSell">0</b></div><div class="cell"><small>نتائج ورقية</small><b id="sqRes">—</b></div><div class="cell"><small>عدد الفحوص المسجلة</small><b id="sqScansN">0</b></div></div>
+<button id="sqToggle" class="sec">تشغيل / إيقاف التحليل الآلي</button><button id="sqReload" class="sec">تحديث البيانات</button>
+<p id="sqNote" class="status"></p></div>
+<div class="panel" data-tab="sniper"><h3>مستويات فيبوناتشي الحالية</h3><div class="tw"><table><thead><tr><th>المستوى</th><th>السعر</th><th>ملاحظة</th></tr></thead><tbody id="sqFib"><tr><td colspan="3">لا توجد بيانات بعد.</td></tr></tbody></table></div></div>
+<div class="panel" data-tab="sniper"><h3>آخر الإشارات (تداول ورقي تلقائي)</h3><div id="sqSigs" class="status">لا توجد إشارات بعد. القنّاص لا يرسل إلا فرصة مكتملة الشروط.</div><p class="notice">النتائج تُحسب من شموع حقيقية بعد وقت الإشارة. إذا لمست شمعة الوقف والهدف معاً تُحسب خسارة. لا نسب نجاح مفترضة: الأرقام تظهر فقط عندما تتوفر صفقات فعلية.</p></div>
+<div class="panel" data-tab="sniper"><h3>سجل الفحص وأسباب الرفض</h3><div id="sqScans" class="status">لا يوجد سجل بعد.</div></div>
+<div class="panel" data-tab="sniper"><h3>اختبار تاريخي للاستراتيجية (Backtest)</h3><p class="status" style="margin:0">يجلب شموع XAU/USD بإطار 15 دقيقة بمفتاحك (طلب واحد) ويطبق الشروط نفسها على الماضي، ويقسم النتائج 70% / 30%.</p><button id="sqBT">شغّل الاختبار التاريخي</button><p id="sqBTOut" class="status" style="line-height:1.9"></p></div>
+<div class="panel" data-tab="sniper"><h3>إعدادات القنّاص</h3>
+<label for="sqEvery">فترة الفحص (لا تقل عن 5 دقائق)</label><select id="sqEvery"><option value="5">كل 5 دقائق (الافتراضي)</option><option value="10">كل 10 دقائق</option><option value="15">كل 15 دقيقة</option><option value="30">كل 30 دقيقة</option><option value="60">كل ساعة</option></select>
+<label for="sqFrame">فريم التحليل</label><select id="sqFrame"><option value="5min">5 دقائق</option><option value="15min" selected>15 دقيقة (الافتراضي)</option><option value="30min">30 دقيقة</option><option value="1h">ساعة</option></select>
+<label for="sqRepo">مستودع GitHub (مثال: user/repo)</label><input id="sqRepo" placeholder="يُملأ تلقائياً عند الفتح من GitHub Pages" autocomplete="off">
+<label for="sqTok">رمز GitHub (اختياري، لزر التشغيل وحفظ الإعدادات)</label><input id="sqTok" type="password" placeholder="يبقى على هذا الهاتف فقط" autocomplete="off">
+<button id="sqSave">حفظ الإعدادات في المراقب</button>
+<p id="sqSaveOut" class="status"></p>
+<p class="notice">بدون الرمز: عدّل الملف config.json من موقع GitHub (الحقل enabled وscanEveryMin وframe داخل fib). الجدولة تعمل كل 5 دقائق تقريباً وقد تتأخر قليلاً على الخطة المجانية. أنشئ الرمز Fine-grained لهذا المستودع فقط بصلاحية Contents: Read and write، ولا تشاركه.</p></div>
 <div class="panel" data-tab="test"><h3>التحقق على بيانات لم تُستخدم (Out-of-sample)</h3><p class="status" style="margin:0 0 8px">تُقسَّم الشموع: أول 70% للضبط وآخر 30% للاختبار. الحكم الحقيقي هو عمود «الجزء الثاني».</p><div class="tw"><table><thead><tr><th>الاستراتيجية</th><th>الجزء الأول</th><th>الجزء الثاني</th><th>الحكم</th></tr></thead><tbody id="valBody"><tr><td colspan="4">يظهر بعد أول تحليل.</td></tr></tbody></table></div>
 <svg id="eqChart" class="chart" viewBox="0 0 600 190" preserveAspectRatio="none" role="img" aria-label="منحنى الأرباح التراكمي بوحدة R"></svg><div class="legend"><span><i style="background:var(--gold)"></i>اتجاه</span><span><i style="background:var(--up)"></i>تراجع</span><span><i style="background:var(--blue)"></i>ارتداد</span><span>المنطقة المظللة = الجزء الثاني</span></div>
 <p id="valNote" class="status" style="white-space:pre-wrap;line-height:1.9"></p>
@@ -115,8 +133,105 @@ footer{text-align:center;color:var(--mut);font-size:11px;padding:8px}
 <div class="panel" data-tab="test"><h3>المؤشرات الفنية</h3><div class="tw"><table><thead><tr><th>المؤشر</th><th>القيمة</th><th>القراءة</th></tr></thead><tbody id="ind"><tr><td colspan="3">لا توجد بيانات بعد.</td></tr></tbody></table></div>
 <p class="notice">الإشارة القوية تتطلب اجتماع ثلاثة شروط معاً، وهذا يقلل الإشارات الكاذبة لكنه لا يضمن الربح. لا تتداول بدون وقف خسارة، وتحقق من السبريد والأخبار قبل التنفيذ. قد يمنع المتصفح جلب البيانات من ملف محلي (CORS).</p></div>
 </section></div>
-<nav id="nav"><button data-t="home"><i>📡</i>الإشارة</button><button data-t="scan"><i>🔍</i>الماسح</button><button data-t="log"><i>📒</i>الصفقات</button><button data-t="test"><i>🧪</i>التحليل</button><button data-t="settings"><i>⚙️</i>الإعدادات</button></nav>
+<nav id="nav"><button data-t="home"><i>📡</i>الإشارة</button><button data-t="scan"><i>🔍</i>الماسح</button><button data-t="log"><i>📒</i>الصفقات</button><button data-t="sniper"><i>🎯</i>القنّاص</button><button data-t="test"><i>🧪</i>التحليل</button><button data-t="settings"><i>⚙️</i>الإعدادات</button></nav>
 <footer>Trading Sniper • ملف واحد مستقل</footer></main>
+<script>
+// Fibonacci Sniper: محرك تحليل نقي (بلا شبكة ولا DOM). يعمل في Node وفي المتصفح.
+// مبدأ عدم إعادة الرسم: كل قرار عند الشمعة i يستخدم الشموع حتى i فقط، والقمم/القيعان لا تُعتمد إلا بعد k شموع من تشكلها.
+(function(root){
+'use strict';
+const DEF={k:3,lookback:120,legMaxAge:90,priorSpan:60,minLegATR:3,fibLo:0.618,fibMid:0.705,fibHi:0.786,sweepN:10,wickFrac:0.5,chochMaxAge:25,touchMaxAge:70,maxRiskATR:4,minRR:2,slBufATR:0.1,tp1R:1,tp2Mode:'swing',maxBars:96,cost:0.05};
+const cfgOf=o=>Object.assign({},DEF,o||{});
+const fmt=n=>Number.isFinite(n)?n.toLocaleString('en-US',{maximumFractionDigits:Math.abs(n)>=1000?2:Math.abs(n)>=100?3:5}):'—';
+function ema(a,p){const k=2/(p+1);let v=a[0];return a.map((x,i)=>(v=i?x*k+v*(1-k):x))}
+function atrArr(rows,p){p=p||14;const n=rows.length,a=new Array(n).fill(0);let s=0;for(let i=1;i<n;i++){const t=Math.max(rows[i].high-rows[i].low,Math.abs(rows[i].high-rows[i-1].close),Math.abs(rows[i].low-rows[i-1].close));if(i<=p){s+=t;if(i===p)a[i]=s/p}else a[i]=(a[i-1]*(p-1)+t)/p}return a}
+function pivotsOf(H,L,k){const hi=[],lo=[];for(let i=k;i<H.length-k;i++){let ph=true,pl=true;for(let j=1;j<=k;j++){if(!(H[i]>H[i-j]&&H[i]>=H[i+j]))ph=false;if(!(L[i]<L[i-j]&&L[i]<=L[i+j]))pl=false}if(ph)hi.push({i,p:H[i]});if(pl)lo.push({i,p:L[i]})}return{hi,lo}}
+// منظور الشراء كما هو، ومنظور البيع بعكس الأسعار حتى يُستعمل منطق واحد للاتجاهين.
+function makeView(rows,s,cfg){const O=[],H=[],L=[],C=[];for(const r of rows){if(s>0){O.push(r.open);H.push(r.high);L.push(r.low);C.push(r.close)}else{O.push(-r.open);H.push(-r.low);L.push(-r.high);C.push(-r.close)}}return{s,O,H,L,C,pv:pivotsOf(H,L,cfg.k),e200:ema(C,200)}}
+function prep(rows,o){const cfg=cfgOf(o);return{rows,cfg,at:atrArr(rows),V:{'1':makeView(rows,1,cfg),'-1':makeView(rows,-1,cfg)}}}
+
+function evalSide(P,s,i){
+ const{rows,cfg,at}=P,V=P.V[s],{O,H,L,C,pv,e200}=V,a=at[i],k=cfg.k,out={sig:null,stage:0,why:null,ctx:null};
+ const fail=(st,w)=>{out.stage=Math.max(out.stage,st);out.why=w;return out};
+ if(!a)return fail(0,'لا توجد بيانات كافية');
+ const hi=pv.hi.filter(p=>p.i+k<=i&&p.i>=i-cfg.lookback);
+ if(!hi.length)return fail(0,'لا توجد قمة/قاع مؤكد حديثاً');
+ let Hp=hi[0];for(const p of hi)if(p.p>=Hp.p)Hp=p;
+ const lo=pv.lo.filter(p=>p.i+k<=i&&p.i<Hp.i&&p.i>=Hp.i-cfg.legMaxAge);
+ if(!lo.length)return fail(0,'لا توجد بداية واضحة للموجة');
+ let Lp=lo[0];for(const p of lo)if(p.p<=Lp.p)Lp=p;
+ const leg=Hp.p-Lp.p;out.stage=1;
+ out.ctx={dir:s,start:s*Lp.p,end:s*Hp.p,startTime:rows[Lp.i].time,endTime:rows[Hp.i].time,endIdx:Hp.i,f618:s*(Hp.p-cfg.fibLo*leg),f705:s*(Hp.p-cfg.fibMid*leg),f786:s*(Hp.p-cfg.fibHi*leg)};
+ if(leg<cfg.minLegATR*a)return fail(1,'الموجة صغيرة وغير واضحة ('+(leg/a).toFixed(1)+'×ATR أقل من '+cfg.minLegATR+')');
+ if(i-Hp.i>cfg.touchMaxAge)return fail(1,'الموجة قديمة');
+ out.stage=2;
+ const ph=pv.hi.filter(p=>p.i<Lp.i&&p.i>=Lp.i-cfg.priorSpan),pl=pv.lo.filter(p=>p.i<Lp.i&&p.i>=Lp.i-cfg.priorSpan);
+ const bos=ph.length>0&&Hp.p>Math.max(...ph.map(p=>p.p)),hl=pl.length>0&&Lp.p>Math.min(...pl.map(p=>p.p));
+ if(!(bos||hl))return fail(2,'لا يوجد اتجاه '+(s>0?'صاعد':'هابط')+' واضح (لا BOS ولا قاع أعلى)');
+ out.stage=3;
+ let m=Hp.i+1,ml=Infinity;for(let j=Hp.i+1;j<=i;j++)if(L[j]<ml){ml=L[j];m=j}
+ if(ml<=Lp.p)return fail(3,'انكسرت بداية الموجة: الفكرة ملغاة');
+ const zHi=Hp.p-cfg.fibLo*leg,depth=(Hp.p-ml)/leg;
+ if(ml>zHi)return fail(3,'التراجع لم يصل منطقة 0.618–0.786 (وصل '+depth.toFixed(2)+' فقط)');
+ out.stage=4;
+ let sw=false,rj=false;
+ for(let j=Hp.i+1;j<=i;j++){if(L[j]>zHi)continue;let prior=Infinity;for(let q=Math.max(0,j-cfg.sweepN);q<j;q++)prior=Math.min(prior,L[q]);
+  if(L[j]<prior&&C[j]>prior)sw=true;const rg=H[j]-L[j];if(rg>0&&(Math.min(O[j],C[j])-L[j])>=cfg.wickFrac*rg&&C[j]>=(H[j]+L[j])/2)rj=true}
+ if(!sw&&!rj)return fail(4,'لا سحب سيولة ولا رفض واضح عند المنطقة');
+ out.stage=5;
+ const lh=pv.hi.filter(p=>p.i>Hp.i&&p.i<m&&p.i+k<=i);
+ if(!lh.length)return fail(5,'لا توجد قمة أدنى (هيكل '+(s>0?'هابط':'صاعد')+') لكسرها');
+ const LH=lh[lh.length-1],lvl=LH.p;let fb=-1;
+ for(let j=LH.i+1;j<=i;j++)if(C[j]>lvl){fb=j;break}
+ if(fb<0)return fail(5,'لم تُغلق شمعة '+(s>0?'فوق':'تحت')+' '+fmt(s*lvl)+' (لا CHoCH مؤكد)');
+ if(fb<i)return fail(5,'مستوى CHoCH كُسر سابقاً (إشارة قديمة)');
+ if(i-m>cfg.chochMaxAge)return fail(5,'تأخر CHoCH كثيراً بعد القاع');
+ out.stage=6;
+ const sl=ml-cfg.slBufATR*a,entry=C[i],risk=entry-sl;
+ if(risk<=0)return fail(6,'وقف الخسارة غير منطقي');
+ if(risk>cfg.maxRiskATR*a)return fail(6,'وقف الخسارة بعيد ('+(risk/a).toFixed(1)+'×ATR أكثر من '+cfg.maxRiskATR+')');
+ const tp2=cfg.tp2Mode==='rr'?entry+cfg.minRR*risk:Hp.p,rr=(tp2-entry)/risk;
+ if(rr<cfg.minRR)return fail(6,'العائد حتى القمة السابقة '+rr.toFixed(2)+'R أقل من 1:'+cfg.minRR);
+ out.stage=7;
+ const tp1=entry+cfg.tp1R*risk,deep705=(Hp.p-ml)>=cfg.fibMid*leg;
+ const score=(leg>=5*a?1:0)+(deep705?1:0)+(sw&&rj?1:0)+(rr>=3?1:0)+((e200[i]&&C[i]>e200[i])?1:0);
+ out.sig={dir:s,idx:i,time:rows[i].time,entry:s*entry,sl:s*sl,tp1:s*tp1,tp2:s*tp2,rr:+rr.toFixed(2),risk,atr:a,
+  depth:+depth.toFixed(3),deep705,sweep:sw,reject:rj,choch:true,confirm:true,bos,hl,score,strength:score>=4?'قوية':score>=2?'متوسطة':'ضعيفة',
+  chochLevel:s*lvl,legStart:s*Lp.p,legEnd:s*Hp.p,f618:out.ctx.f618,f705:out.ctx.f705,f786:out.ctx.f786,swingTime:rows[Hp.i].time,
+  legKey:s+'|'+rows[Hp.i].time+'|'+rows[Lp.i].time};
+ return out}
+
+function scanAt(P,i){
+ const b=evalSide(P,1,i),s=evalSide(P,-1,i);
+ if(b.sig)return{sig:b.sig,why:null,ctx:b.ctx};if(s.sig)return{sig:s.sig,why:null,ctx:s.ctx};
+ const cands=[[b,'شراء'],[s,'بيع']],best=cands.reduce((x,y)=>(y[0].stage>x[0].stage||(y[0].stage===x[0].stage&&(y[0].ctx&&(!x[0].ctx||y[0].ctx.endIdx>x[0].ctx.endIdx))))?y:x);
+ const ctxs=[b.ctx,s.ctx].filter(Boolean),ctx=ctxs.length?ctxs.reduce((x,y)=>y.endIdx>x.endIdx?y:x):null;
+ return{sig:null,why:best[1]+': '+best[0].why,whyKey:best[0].why,stage:best[0].stage,ctx}}
+
+// نتيجة صفقة ورقية. حالة الشمعة التي تلمس الوقف والهدف معاً تُعدّ خسارة (تحفظاً).
+function resolve(sig,rows,from,maxBars){
+ const d=sig.dir;let t1=false;const mb=maxBars||DEF.maxBars;
+ for(let j=from;j<rows.length&&j<from+mb;j++){const q=rows[j],sl=d>0?q.low<=sig.sl:q.high>=sig.sl,h1=d>0?q.high>=sig.tp1:q.low<=sig.tp1,h2=d>0?q.high>=sig.tp2:q.low<=sig.tp2;
+  if(sl)return{status:'sl',R:-1,tp1Hit:t1,j};if(h1)t1=true;if(h2)return{status:'tp2',R:sig.rr,tp1Hit:true,j}}
+ if(rows.length>=from+mb){const last=from+mb-1;return{status:'expired',R:(rows[last].close-sig.entry)*d/sig.risk,tp1Hit:t1,j:last}}
+ return{status:'open',R:null,tp1Hit:t1,j:null}}
+
+function stats(t){const n=t.length;if(!n)return{n:0,win:0,avg:0,tot:0,pf:0,dd:0};let w=0,tot=0,gw=0,gl=0,cum=0,pk=0,dd=0;
+ for(const x of t){tot+=x.R;if(x.R>0){w++;gw+=x.R}else gl-=x.R;cum+=x.R;pk=Math.max(pk,cum);dd=Math.max(dd,pk-cum)}
+ return{n,win:w/n*100,avg:tot/n,tot,pf:gl?gw/gl:(gw?99:0),dd}}
+function backtest(rows,o){
+ const P=prep(rows,o),cfg=P.cfg,N=rows.length,trades=[],seen=new Set(),rej={};let i=220,scans=0;
+ while(i<N-1){const r=scanAt(P,i);scans++;
+  if(r.sig&&!seen.has(r.sig.legKey)){const res=resolve(r.sig,rows,i+1,cfg.maxBars);if(res.status==='open')break;seen.add(r.sig.legKey);
+   trades.push({i,time:r.sig.time,dir:r.sig.dir,status:res.status,tp1Hit:res.tp1Hit,R:res.R-(cfg.cost/100)*Math.abs(r.sig.entry)/r.sig.risk});i=res.j+1}
+  else{if(r.why){const k=r.whyKey.replace(/[\d.,]+/g,'#');rej[k]=(rej[k]||0)+1}i++}}
+ const split=Math.floor(N*.7),a=trades.filter(t=>t.i<split),b=trades.filter(t=>t.i>=split);
+ return{trades,all:stats(trades),is:stats(a),oos:stats(b),rej,scans,N}}
+const API={DEF,cfgOf,prep,evalSide,scanAt,resolve,backtest,stats,atrArr,fmt};
+if(typeof module!=='undefined'&&module.exports)module.exports=API;else root.FibSniper=API;
+})(typeof self!=='undefined'?self:this);
+
+</script>
 <script>
 const $=id=>document.getElementById(id),fmt=n=>Number.isFinite(n)?n.toLocaleString('en-US',{maximumFractionDigits:Math.abs(n)>=1000?2:Math.abs(n)>=100?3:5}):'—';
 function ema(a,p){const k=2/(p+1);let v=a[0];return a.map((x,i)=>(v=i?x*k+v*(1-k):x))}
@@ -394,7 +509,7 @@ function btExplain(rows){
  s+='\nالارتداد: '+(rv.n?nn(rv.n,'صفقة واحدة','صفقتان','صفقات','صفقة')+'، نسبة ربح '+rv.win.toFixed(0)+'%، متوسط '+rv.avg.toFixed(2)+'R':'لا توجد صفقات ارتداد في هذه البيانات')+'.';
  $('btNote').textContent=s}
 function tab(n){document.querySelectorAll('[data-tab]').forEach(e=>{e.hidden=e.dataset.tab!==n});document.querySelectorAll('#nav button').forEach(b=>b.classList.toggle('on',b.dataset.t===n));window.scrollTo(0,0)}
-document.querySelectorAll('#nav button').forEach(b=>b.onclick=()=>tab(b.dataset.t));
+document.querySelectorAll('#nav button').forEach(b=>b.onclick=()=>{tab(b.dataset.t);if(b.dataset.t==='sniper')sqLoad()});
 const qa=$('qAsset'),qi=$('qInt');qa.innerHTML=$('asset').innerHTML;qi.innerHTML=$('interval').innerHTML;qa.value=$('asset').value;qi.value=$('interval').value;
 qa.onchange=()=>{$('asset').value=qa.value};qi.onchange=()=>{$('interval').value=qi.value};
 $('asset').addEventListener('change',()=>{qa.value=$('asset').value});$('interval').addEventListener('change',()=>{qi.value=$('interval').value});
@@ -404,6 +519,55 @@ $('go').addEventListener('click',()=>tab('home'));$('scan').addEventListener('cl
 document.querySelectorAll('.demo button').forEach(b=>b.addEventListener('click',()=>tab('home')));
 const mirrorSt=()=>{const t=$('status').textContent;$('qStatus').textContent=t;$('qStatus2').textContent=t};
 new MutationObserver(mirrorSt).observe($('status'),{childList:true,characterData:true,subtree:true});mirrorSt();
+// ===== القنّاص: لوحة التحكم (البيانات يكتبها المراقب في log.json) =====
+const SQ={log:null,cfg:null},sqEsc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const sqFmt=n=>FibSniper.fmt(+n),sqDT=iso=>{try{return new Date(iso).toLocaleString('ar',{timeZone:'Asia/Damascus',hour12:false,month:'short',day:'numeric',hour:'2-digit',minute:'2-digit'})}catch(e){return iso}};
+const sqMin={'5min':5,'15min':15,'30min':30,'1h':60,'4h':240};
+async function sqLoad(){
+ $('sqNote').textContent='جارٍ التحميل…';
+ const g=u=>fetch(u+'?'+Date.now()).then(r=>r.ok?r.json():null).catch(()=>null);
+ const[a,b]=await Promise.all([g('log.json'),g('config.json')]);SQ.log=a;SQ.cfg=b;sqRender()}
+function sqRender(){
+ const L=SQ.log,C=SQ.cfg&&SQ.cfg.fib,S=(L&&L.status)||{},sg=(L&&L.signals)||[],sc=(L&&L.scans)||[];
+ if(C){$('sqEvery').value=String(C.scanEveryMin||5);$('sqFrame').value=C.frame||'15min'}
+ let st='غير مُركّب',note='';
+ if(!SQ.cfg){note='لم أجد ملفات المراقب (config.json وlog.json) بجوار التطبيق. ارفع ملفات المراقب إلى المستودع نفسه كما في الشرح، ثم اضغط «تحديث البيانات».'}
+ else if(!C||!C.enabled){st='⏸ متوقف';note='التحليل الآلي متوقف من الإعدادات.'}
+ else if(!S.lastScan){st='⏳ بانتظار أول فحص';note='المراقب مفعّل. أول نتيجة تظهر بعد إغلاق أول شمعة وتشغيل المهمة.'}
+ else{const age=(Date.now()-Date.parse(S.lastScan))/60000,lim=(sqMin[C.frame]||15)*2+15;st=age>lim?'⚠️ متأخر':'🟢 يعمل';note='آخر تحديث للسجل: '+sqDT(S.lastScan)+(S.market==='مغلق'?'\nالسوق مغلق الآن (عطلة نهاية الأسبوع) فلا فحص.':'')+(age>lim?'\nلم يُحدَّث السجل منذ مدة أطول من المتوقع. افحص تبويب Actions في GitHub.':'')+'\nملاحظة: «آخر إغلاق» هو سعر آخر شمعة مغلقة وليس سعراً لحظياً، وقد يتأخر عرض ملف السجل بضع دقائق.'}
+ $('sqState').textContent=st;$('sqLast').textContent=S.lastScan?sqDT(S.lastScan):'—';$('sqPrice').textContent=S.price?sqFmt(S.price):'—';$('sqTrend').textContent=S.trend||'—';
+ const cn=(L&&L.counts)||{buy:0,sell:0};$('sqBuy').textContent=cn.buy;$('sqSell').textContent=cn.sell;$('sqScansN').textContent=sc.length;
+ const cl=sg.filter(x=>x.status!=='open'),w=cl.filter(x=>x.R>0).length,tot=cl.reduce((a,x)=>a+x.R,0);
+ $('sqRes').textContent=cl.length?w+'/'+cl.length+' • '+(tot>0?'+':'')+tot.toFixed(1)+'R':(sg.length?'مفتوحة':'—');
+ $('sqNote').textContent=note;
+ const F=S.fib;
+ $('sqFib').innerHTML=F?[['بداية الموجة ('+(F.dir>0?'قاع':'قمة')+')',F.start,sqDT(F.startTime+'Z')],['نهاية الموجة ('+(F.dir>0?'قمة':'قاع')+')',F.end,sqDT(F.endTime+'Z')],['0.618',F.f618,'بداية منطقة المراقبة'],['0.705',F.f705,'منتصف المنطقة'],['0.786',F.f786,'نهاية منطقة المراقبة']].map(r=>'<tr><td>'+sqEsc(r[0])+'</td><td>'+sqFmt(r[1])+'</td><td>'+sqEsc(r[2])+'</td></tr>').join('')+'<tr><td colspan="3" class="status">المنطقة بين 0.618 و0.786 للمراقبة فقط وليست إشارة دخول.</td></tr>':'<tr><td colspan="3">لا توجد موجة واضحة بعد.</td></tr>';
+ const lab={open:'مفتوحة',tp2:'الهدف 2 ✅',sl:'وقف ❌',expired:'انتهت مدتها'};
+ $('sqSigs').innerHTML=sg.length?sg.slice(0,15).map(x=>"<div class='tr'><div class='hd'><span class='nm "+(x.dir>0?'b-up':'b-dn')+"'>"+(x.dir>0?'BUY':'SELL')+"</span><span>"+sqEsc(x.time)+" UTC • "+sqEsc(x.strength)+"</span></div><div class='vals'><span>دخول "+sqFmt(x.entry)+"</span><span>SL "+sqFmt(x.sl)+"</span><span>TP1 "+sqFmt(x.tp1)+(x.tp1Hit?' ✓':'')+"</span><span>TP2 "+sqFmt(x.tp2)+"</span><span>1:"+x.rr+"</span><span>"+(lab[x.status]||x.status)+(x.R!=null?' '+(x.R>0?'+':'')+x.R+'R':'')+"</span></div></div>").join(''):'لا توجد إشارات بعد. القنّاص لا يرسل إلا فرصة مكتملة الشروط.';
+ const rl={signal:'✅ إشارة',rejected:'رفض',dup:'مكرر',none:'—'};
+ $('sqScans').innerHTML=sc.length?sc.slice(0,25).map(x=>'<div>'+sqEsc(rl[x.res]||x.res)+' • شمعة '+sqEsc(x.candle)+(x.why?'<br><small>'+sqEsc(x.why)+'</small>':'')+'</div>').join('<hr style="border:0;border-top:1px solid var(--line)">'):'لا يوجد سجل بعد.'}
+function sqRepoGuess(){const h=location.hostname,m=h.match(/^([^.]+)\.github\.io$/);if(!m)return'';const p=location.pathname.split('/').filter(Boolean)[0];return p&&!/\.html?$/.test(p)?m[1]+'/'+p:m[1]+'/'+m[1]+'.github.io'}
+try{$('sqRepo').value=localStorage.getItem('ts_repo')||sqRepoGuess();$('sqTok').value=localStorage.getItem('ts_gh')||''}catch(e){$('sqRepo').value=sqRepoGuess()}
+async function sqPutCfg(mut){
+ const repo=$('sqRepo').value.trim(),tok=$('sqTok').value.trim();
+ if(!/^[\w.-]+\/[\w.-]+$/.test(repo))throw Error('اكتب المستودع بصيغة user/repo');
+ if(!tok)throw Error('لا يوجد رمز GitHub. عدّل config.json من موقع GitHub أو أضف الرمز أدناه.');
+ try{localStorage.setItem('ts_repo',repo);localStorage.setItem('ts_gh',tok)}catch(e){}
+ const url='https://api.github.com/repos/'+repo+'/contents/config.json',h={Authorization:'Bearer '+tok,Accept:'application/vnd.github+json'};
+ const g=await fetch(url,{headers:h});if(!g.ok)throw Error(g.status===401||g.status===403?'الرمز غير صالح أو بلا صلاحية Contents (قراءة وكتابة).':g.status===404?'لم أجد config.json في هذا المستودع.':'فشل القراءة ('+g.status+')');
+ const j=await g.json(),cfg=JSON.parse(decodeURIComponent(escape(atob(j.content.replace(/\s/g,'')))));cfg.fib=cfg.fib||{};mut(cfg.fib);
+ const p=await fetch(url,{method:'PUT',headers:h,body:JSON.stringify({message:'إعدادات القنّاص من التطبيق',content:btoa(unescape(encodeURIComponent(JSON.stringify(cfg,null,2)))),sha:j.sha})});
+ if(!p.ok)throw Error(p.status===409?'تعارض مع تحديث آخر، أعد المحاولة.':'فشل الحفظ ('+p.status+')');
+ SQ.cfg=cfg;return cfg}
+$('sqToggle').onclick=async()=>{const on=!(SQ.cfg&&SQ.cfg.fib&&SQ.cfg.fib.enabled);$('sqSaveOut').textContent='جارٍ الحفظ…';try{await sqPutCfg(f=>{f.enabled=on});sqRender();$('sqSaveOut').textContent=on?'✅ تم تشغيل التحليل الآلي. يسري عند الفحص القادم.':'⏸ تم إيقاف التحليل الآلي. يسري عند الفحص القادم.'}catch(e){$('sqSaveOut').textContent='❌ '+e.message}};
+$('sqSave').onclick=async()=>{$('sqSaveOut').textContent='جارٍ الحفظ…';try{await sqPutCfg(f=>{f.scanEveryMin=+$('sqEvery').value;f.frame=$('sqFrame').value});$('sqSaveOut').textContent='✅ حُفظت الإعدادات. تسري عند الفحص القادم.'}catch(e){$('sqSaveOut').textContent='❌ '+e.message}};
+$('sqReload').onclick=sqLoad;
+$('sqBT').onclick=async()=>{const key=$('key').value.trim();if(!key){$('sqBTOut').textContent='ضع مفتاح Twelve Data في تبويب الإعدادات أولاً.';return}
+ $('sqBT').disabled=true;$('sqBTOut').textContent='جارٍ جلب شموع الذهب 15 دقيقة…';
+ try{const rows=await series('XAU/USD',$('sqFrame').value||'15min',key);if(rows.length<400)throw Error('البيانات قصيرة ('+rows.length+' شمعة)');
+  const bt=FibSniper.backtest(rows,{cost:+$('cost').value||0}),a=bt.all,sg=x=>(x>0?'+':'')+x.toFixed(2)+'R',v=verdict(bt.is,bt.oos),rj=Object.entries(bt.rej).sort((x,y)=>y[1]-x[1]).slice(0,5);
+  $('sqBTOut').textContent='الفترة: '+rows[0].time+' إلى '+rows.at(-1).time+' ('+rows.length+' شمعة)\nالصفقات: '+a.n+(a.n?'\nنسبة الربح '+a.win.toFixed(0)+'% • متوسط '+sg(a.avg)+' • المجموع '+sg(a.tot)+' • عامل الربح '+a.pf.toFixed(2)+' • أقصى هبوط '+a.dd.toFixed(1)+'R':'')+'\nالجزء الأول (70%): '+bt.is.n+' صفقة'+(bt.is.n?' • '+sg(bt.is.avg):'')+'\nالجزء الثاني (30%): '+bt.oos.n+' صفقة'+(bt.oos.n?' • '+sg(bt.oos.avg):'')+' ← '+v[0]+' '+v[1]+'\n\nأكثر أسباب رفض الفرص:\n'+rj.map(r=>'• '+r[0]+' ('+r[1]+')').join('\n')+'\n\nالتكلفة المخصومة '+(+$('cost').value||0)+'%. الشروط صارمة فعدد الصفقات قليل بطبيعتها، فإن كانت العينة صغيرة (أقل من 15 صفقة في الجزء الثاني) لا تعتمد على النتيجة. لا يوجد ضمان ربح.'}
+ catch(e){$('sqBTOut').textContent='❌ '+e.message}finally{$('sqBT').disabled=false}};
 tab('home');
 $('go').onclick=async()=>{
  const b=$('go'),key=$('key').value.trim(),asset=$('asset').value,iv=$('interval').value;
